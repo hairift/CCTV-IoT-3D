@@ -1,22 +1,178 @@
 {
+  "11_Base": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "asset lowest point z=-16.0 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -16.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "11_Base": {
+        "verts": 92,
+        "faces": 180,
+        "tris": 180,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 0
+      }
+    }
+  },
+  "12_Pan": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "asset lowest point z=-8.0 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -8.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "12_Pan": {
+        "verts": 160,
+        "faces": 316,
+        "tris": 316,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 0
+      }
+    }
+  },
+  "13_Tilt": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "asset lowest point z=4.0 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": 4.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "13_Tilt": {
+        "verts": 160,
+        "faces": 316,
+        "tris": 316,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 0
+      }
+    }
+  },
+  "14_Cap": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "asset lowest point z=16.0 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": 16.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "14_Cap": {
+        "verts": 92,
+        "faces": 180,
+        "tris": 180,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 0
+      }
+    }
+  },
   "01_Housing": {
     "ok": true,
     "pass": true,
     "errors": [],
     "warnings": [
-      "asset lowest point z=-42.8224 (not resting on ground plane z=0)"
+      "asset lowest point z=-32.0 (not resting on ground plane z=0)"
     ],
     "skipped": [],
-    "ground_z": -42.8224,
+    "ground_z": -32.0,
     "zfighting": [],
     "floating": [],
     "back_to_back": [],
     "enclosed": [],
     "objects": {
       "01_Housing": {
-        "verts": 7636,
-        "faces": 15448,
-        "tris": 15448,
+        "verts": 7679,
+        "faces": 15542,
+        "tris": 15542,
         "ngons": 0,
         "boundary_edges": 0,
         "nonmanifold_edges": 0,
@@ -43,10 +199,10 @@
     "pass": true,
     "errors": [],
     "warnings": [
-      "asset lowest point z=14.5061 (not resting on ground plane z=0)"
+      "asset lowest point z=28.0 (not resting on ground plane z=0)"
     ],
     "skipped": [],
-    "ground_z": 14.5061,
+    "ground_z": 28.0,
     "zfighting": [],
     "floating": [],
     "back_to_back": [],
@@ -82,10 +238,10 @@
     "pass": true,
     "errors": [],
     "warnings": [
-      "asset lowest point z=-17.3538 (not resting on ground plane z=0)"
+      "asset lowest point z=-6.0 (not resting on ground plane z=0)"
     ],
     "skipped": [],
-    "ground_z": -17.3538,
+    "ground_z": -6.0,
     "zfighting": [],
     "floating": [],
     "back_to_back": [],
@@ -121,10 +277,10 @@
     "pass": true,
     "errors": [],
     "warnings": [
-      "asset lowest point z=-1.8307 (not resting on ground plane z=0)"
+      "asset lowest point z=3.0 (not resting on ground plane z=0)"
     ],
     "skipped": [],
-    "ground_z": -1.8307,
+    "ground_z": 3.0,
     "zfighting": [],
     "floating": [],
     "back_to_back": [],
@@ -209,9 +365,9 @@
     "enclosed": [],
     "objects": {
       "06_Tilt": {
-        "verts": 920,
-        "faces": 1868,
-        "tris": 1868,
+        "verts": 952,
+        "faces": 1940,
+        "tris": 1940,
         "ngons": 0,
         "boundary_edges": 0,
         "nonmanifold_edges": 0,
@@ -287,9 +443,9 @@
     "enclosed": [],
     "objects": {
       "08_WallArm": {
-        "verts": 1240,
-        "faces": 2544,
-        "tris": 2544,
+        "verts": 1260,
+        "faces": 2588,
+        "tris": 2588,
         "ngons": 0,
         "boundary_edges": 0,
         "nonmanifold_edges": 0,
@@ -326,9 +482,9 @@
     "enclosed": [],
     "objects": {
       "09_SolarArm": {
-        "verts": 1081,
-        "faces": 2182,
-        "tris": 2182,
+        "verts": 1121,
+        "faces": 2270,
+        "tris": 2270,
         "ngons": 0,
         "boundary_edges": 0,
         "nonmanifold_edges": 0,

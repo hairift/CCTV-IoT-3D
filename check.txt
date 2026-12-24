@@ -1,11 +1,33 @@
-01_Housing [ 94. 160.  60.] True 1 147.09
+11_Base [20.   8.   7.6] True 1 0.96
+12_Pan [20.  12.   7.6] True 1 1.38
+13_Tilt [20.  12.   7.6] True 1 1.38
+14_Cap [20.  11.6  7.6] True 1 1.45
+01_Housing [ 94. 160.  60.] True 1 146.67
 02_Visor [100. 177.   6.] True 1 101.49
 03_Fascia [82. 28.  2.] True 1 2.63
 04_PowerDeck [65. 79.  3.] True 1 14.98
 05_Yoke [138.    65.    81.56] True 1 64.62
-06_Tilt [80. 65. 20.] True 1 32.37
+06_Tilt [80. 65. 20.] True 1 33.67
 07_Bushing [14.  14.   4.6] True 1 0.63
-08_WallArm [ 82.  86. 182.] True 1 147.76
-09_SolarArm [ 72.  68. 127.] True 1 74.63
+08_WallArm [ 82.  86. 182.] True 1 148.41
+09_SolarArm [ 72.  68. 127.] True 1 75.92
 10_SolarTray [106. 166.  32.] True 1 53.02
+Route PAN / motor 330.5 mm
+CONTACT J PAN 0.0 [-27.  62.  -8.]
+CONTACT Pan servo 0.0 [   0.   -10.4 -104. ]
+Route TILT / motor 249.1 mm
+CONTACT J TILT 0.0 [-27.  62.   4.]
+CONTACT Tilt servo 0.0 [-84.  -10.4   0. ]
+Route PV / panel 336.2 mm
+CONTACT J PV 0.0 [-27.  62.  16.]
+CONTACT Panel 0.02 [-29.   76.  125.7]
+Route PAN / loom 142.2 mm
+CONTACT AI Thinker 0.0 [ -8. -70.  10.]
+CONTACT J PAN 0.0 [-27.  50.  -8.]
+Route TILT / loom 149.7 mm
+CONTACT AI Thinker 0.0 [  7. -70.  10.]
+CONTACT J TILT 0.0 [-27.  50.   4.]
+Route PV / input 46.3 mm
+CONTACT J PV 0.0 [-27.  50.  16.]
+CONTACT DFR0559 0.0 [-12.  13.   9.]
 Motion sampling finished

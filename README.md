@@ -8,15 +8,27 @@ Prototipe mekanik kamera surya untuk [CCTV-IoT](https://github.com/hairift/CCTV-
 
 > **Status prototipe** — Model sudah diperiksa secara digital. Kecocokan komponen, beban servo dan kekuatan cetakan belum diuji secara fisik. Casing berventilasi dan tidak kedap hujan.
 
+## Jalur kabel dan bongkar pasang
+
+![Posisi tiga kabel pada sisi belakang](Kabel.png)
+
+Dari atas ke bawah, blok masuk menampung **panel surya hijau**, **tilt jingga**, lalu **pan biru**. Empat keping blok dapat diangkat setelah atap dibuka. Kabel dengan konektor terpasang bisa dikeluarkan dari atas. [Lihat jalur, panjang awal dan urutan servis](Kabel.md).
+
+- **[CCTV.blend](CCTV.blend)** — Isi nomor frame di Timeline. Pilih 1 untuk rakitan, 40 untuk interior, 70 untuk kabel, 90 untuk port, 110 untuk bongkar dan 150 untuk merakit kembali.
+- **[CCTV-Edit.blend](CCTV-Edit.blend)** — Versi tanpa keyframe. Pilih komponen dan tekan G untuk menggeser, R untuk memutar atau H untuk menyembunyikan.
+
+![Bongkar komponen kepala kamera](Bongkar.png)
+
 ## Sebelum mencetak
 
-Untuk perakitan yang sudah mendapat izin, mulai dari [tiga sampel uji](Uji/) pada skala 100% dalam milimeter. Gunakan setelan yang sama dengan cetakan akhir.
+Untuk perakitan yang sudah mendapat izin, mulai dari [empat sampel uji](Uji/) pada skala 100% dalam milimeter. Gunakan setelan yang sama dengan cetakan akhir.
 
 | Sampel | Yang perlu dicocokkan |
 | --- | --- |
 | [A · Depan](Uji/A_Front.stl) | Rel PCB, lensa Ø13 mm, dua modul IR Ø20,8 mm dan LED Ø5,3 mm |
 | [B · Servo](Uji/B_Servo.stl) | Servo kelas MG996R, bukaan 21,6 × 42 mm dan pola baut 10 × 49,5 mm |
-| [C · Samping](Uji/C_Side.stl) | PIR Ø13 mm, sakelar Ø12,5 mm dan jalur kabel Ø10 mm |
+| [C · Samping](Uji/C_Side.stl) | PIR Ø13 mm dan sakelar Ø12,5 mm |
+| [D · Port](Uji/D_Port.stl) | Coba keping 11–14 pada rel 16 mm dengan selongsong dan kabel asli |
 
 Periksa juga ukuran kipas 30 × 30 × 10 mm, paket dua sel 18650 dan panel surya 100 × 160 mm. Semua ukuran tersebut merupakan asumsi desain. Jika satu bukaan meleset, revisi bukaan itu agar jarak antarbaut tetap sesuai.
 
@@ -27,15 +39,16 @@ Periksa juga ukuran kipas 30 × 30 × 10 mm, paket dua sel 18650 dan panel surya
 | [STL 01–04](STL/) | Bodi 94 × 160 × 60 mm, atap, pelat muka dan baki daya |
 | [STL 05–08](STL/) | Garpu, dudukan servo tilt, bushing dan lengan kamera |
 | [STL 09–10](STL/) | Lengan dan baki panel surya berengsel |
+| [STL 11–14](STL/) | Blok masuk tiga jalur yang bisa dilepas |
 | [CCTV.blend](CCTV.blend) | Rakitan dengan komponen cetak dan contoh ukuran perangkat keras dalam koleksi terpisah |
-| [model.py](model.py) dan [studio.py](studio.py) | Pembuatan geometri, ekspor STL, penyusunan rakitan dan render |
+| [model.py](model.py), [harness.py](harness.py), [studio.py](studio.py) dan [edit.py](edit.py) | Pembuatan geometri, ekspor STL, penyusunan rakitan dan render |
 | [QA.json](QA.json) dan [check.txt](check.txt) | Hasil pemeriksaan mesh Blender dan catatan pengujian geometri |
 
 ![Ruang elektronik dengan atap dilepas](Interior.png)
 
 ## Pemeriksaan digital
 
-Ke-13 STL terbaca sebagai volume tertutup. Pada 30 kombinasi sudut yang diuji, tidak ditemukan benturan antara kepala kamera, garpu dan dudukan tetap. Simulasi belum mencakup gerak kabel, semua pengikat atau deformasi akibat beban. Lihat [panduan](Panduan.md) untuk sudut uji, urutan perakitan dan konfigurasi firmware.
+Ke-18 STL terbaca sebagai volume tertutup. Pada 30 kombinasi sudut yang diuji, tidak ditemukan benturan antara kepala kamera, garpu dan dudukan tetap. Sampel garis tengah enam kurva pada posisi netral diperiksa terhadap permukaan komponen dan bundel lain. Entri CONTACT di check.txt menandai ujung yang terhubung. Simulasi sudut belum mencakup gerak kabel, semua pengikat atau deformasi akibat beban. Lihat [panduan](Panduan.md) untuk sudut uji, urutan perakitan dan konfigurasi firmware.
 
 ## Membuat ulang model
 
@@ -45,9 +58,10 @@ Gunakan Python 3.11 dan Blender 5.3.1. Jalankan dari akar proyek di salinan kerj
 python -m pip install -r requirements.txt
 python model.py
 blender -b --python-exit-code 1 -P studio.py
+blender -b CCTV.blend --python-exit-code 1 -P edit.py
 ```
 
-Skrip pertama menghasilkan scene.json yang dibaca skrip kedua. Setelah mengubah geometri, ulangi pemeriksaan sebelum mencetak. Hasil QA yang disertakan hanya berlaku untuk versi yang diunggah.
+model.py menghasilkan scene.json dan routes.json untuk studio.py. edit.py membuat versi tanpa keyframe. Setelah mengubah geometri, ulangi pemeriksaan sebelum mencetak. Hasil QA yang disertakan hanya berlaku untuk versi yang diunggah.
 
 ## Referensi dan hak penggunaan
 

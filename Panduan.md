@@ -1,10 +1,10 @@
-# CCTV surya • Prototipe mekanik 01
+# CCTV surya • Prototipe mekanik 02
 
 Desain mandiri berdasarkan referensi visual dan skema Max Imagination. Seluruh ukuran dalam mm. Belum dicetak atau diuji dengan perangkat keras. Pakai di tempat kering dan terlindung. Ventilasi dan bukaan optik tidak kedap hujan.
 
 ![Rakitan](Rakitan.png)
 
-## Mulai dengan tiga cetakan uji
+## Mulai dengan empat cetakan uji
 
 Buka STL pada ukuran 100%, satuan mm. Pakai material dan setelan yang sama dengan cetakan akhir. Bila ada satu lubang yang meleset, sesuaikan bagian tersebut di model.py dan cetak ulang sampel. Mengubah skala seluruh casing akan menggeser lubang lain.
 
@@ -12,7 +12,8 @@ Buka STL pada ukuran 100%, satuan mm. Pakai material dan setelan yang sama denga
 |---|---|---|
 | A_Front | Lensa Ø13, IR Ø20,8 pada jarak 27 ke kiri dan kanan, LED Ø5,3 | Geser PCB dari atas ke rel 27,8 × 3. Coba bersama fascia 03. Pastikan lensa sejajar, tidak terhalang dan kabel fleksibel bebas. |
 | B_Servo | Jendela 21,6 × 42, empat lubang Ø4 dengan jarak 10 × 49,5 | Coba kedua servo ukuran standar kelas MG996R. Periksa juga kabel, kuping, jarak sumbu keluaran 10 dari pusat bodi dan tinggi horn. Servo mikro memerlukan adaptor atau revisi. |
-| C_Side | Dari kiri pada model awal, Ø13 PIR, Ø12,5 sakelar, Ø10 kabel | Cek diameter ulir dan dome, mur serta grommet. Ukur diameter bila slicer memutar sampel. |
+| C_Side | Ø13 PIR, Ø12,5 sakelar | Cek diameter ulir, mur serta dome. |
+| D_Port | Rel 16, tebal dinding 3 | Coba 11–14 dengan kabel dan selongsong sebelum mencetak casing. |
 
 Asumsi papan kamera 27 × 41, sumbu lensa 7 di atas pusat PCB, bidang tengah PCB 6 di belakang sisi dalam dinding depan. Ruang rel sempit di tepi papan. Periksa pin header, konektor dan akses microSD sebelum memasang. Rel terbuka di atas, tambahkan penahan busa isolasi bila longgar. Sampel A memuat rel dan bagian depan dengan lebar dipangkas. Jangan paksa komponen masuk.
 
@@ -25,7 +26,7 @@ Cetak satu per file di STL. Acuan ukuran 01 adalah 94 × 160 × 60. Atap 02 sepa
 1. **Mekanisme tanpa elektronik kamera.** Posisikan kedua servo di tengah gerak. Pasang servo pan dari atas ke 08 dan servo tilt dari sisi dalam ke 06. Gunakan total 8 baut M3 dengan ring dan mur sesuai ketebalan flensa. Arahkan poros pan ke depan dan badan servo ke belakang. Jarak bidang duduk telinga servo ke permukaan kontak horn diasumsikan 12. Ukur saat horn terpasang. Bila lebih pendek, gunakan shim di bawah telinga sesuai selisih. Bila lebih tinggi revisi posisi dudukan.
 2. **Horn dan garpu.** Pakai dua horn cakram yang cocok dengan spline servo. Model mengasumsikan Ø25 dengan 4 ulir M3 pada lingkaran Ø20 dan akses tengah Ø9,2. Pasang horn pan di bawah 05 dan horn tilt di luar sisi kiri 01. Gunakan sekrup M3 dari dalam dengan panjang sesuai tebal plastik 6 dan 3 ditambah kedalaman ulir horn. Pastikan ujung tidak menyentuh rumah servo. Kunci sekrup pusat bawaan melalui lubang akses sebelum memasang baterai. Satukan 06 ke 05 memakai tiga M4 × 20 dan mur. Di sisi kanan pasang spacer 07 di antara garpu dan bodi dengan M4 × 20 serta mur pengunci tanpa menjepit gerakan. Sesuaikan ring tipis jika perlu.
 3. **Optik.** Rekatkan 03 pada bidang luar 01 sambil mensejajarkan tiga lubang. Pasang dua modul IR dari dalam, LED status, lalu masukkan kamera lewat atas. Tambahkan penahan sesuai modul, isolasi cahaya IR dari lensa dan sediakan pembuangan panas sesuai spesifikasi modul. Dua PIR menghadap ke samping. Dudukannya mengasumsikan papan 23 × 18 dan dome Ø12. Gunakan perekat atau spacer yang sesuai di tepi PCB. IR, PIR dan sakelar latching tidak memiliki pola sekrup PCB khusus.
-4. **Belakang.** Pasang kipas 30 × 30 × 10 di dalam dengan empat baut M3 pada pola 24 × 24. Lubang sakelar di kanan dan kabel di kiri dilihat dari belakang. Tambahkan grommet, penahan tarikan dan kelonggaran kabel pada kedua sumbu. Sisakan akses ke mur sakelar.
+4. **Belakang.** Pasang kipas 30 × 30 × 10 di dalam dengan empat baut M3 pada pola 24 × 24. Dilihat dari belakang, sakelar di kiri dan port kabel di kanan kipas. Pasang pengikat sebelum elektronik. Ikuti [panduan jalur kabel](Kabel.md) untuk menyusun blok 11–14, memasang selongsong dan menguji kelonggaran pada kedua sumbu. Sisakan akses ke mur sakelar.
 5. **Daya.** Masukkan dua pengikat lebar maksimum 4,5 ke terowongan dasar sebelum menempatkan paket baterai berisolasi. Ruang di antara tiang sekitar 47 × 79 dengan tinggi 25,5 sampai bawah baki. Mockup berupa dua sel Ø18,6 × 66. Periksa ukuran paket lengkap beserta proteksi, dudukan, kabel dan pengikat. Gunakan 04 untuk papan daya 33 × 63 dengan alas isolasi dan dua pengikat melalui slot. Sekrup baki dan atap masing-masing 4 sekrup pembentuk ulir plastik Ø3 × 10, lubang awal Ø2,64. Modul latching kecil dapat ditempel di dasar depan, contoh 38 × 16. Uji rangkaian dan kabel sebelum memasang 02.
 6. **Dinding dan panel.** 08 dan 09 dipasang terpisah pada bidang yang sama. Pusat pelat 09 berada 193 di atas pusat pelat 08. Pola empat lubang Ø5,6 masing-masing 62 × 64 dan 52 × 48. Tentukan angkur sesuai material dinding dan beban. Satukan 10 ke 09 dengan M5 × 35, ring dan mur pengunci. Model ditampilkan pada 12°. Periksa engsel dapat menahan panel. Panel contoh 100 × 160, pola 88 × 144, empat lubang slot diagonal lebar 4 untuk M3. Periksa sisi belakang dan jalur kabel sebelum memasang. Jangan mengebor sel surya.
 7. **Uji meja.** Putar secara perlahan dahulu dengan daya mati dan tanpa memaksa gear. Cek torsi, panas, kelonggaran, pantulan IR, aliran udara, bidang pandang, tarikan kabel, dan posisi saat boot. Mulai dengan rentang servo kecil. Jangan memasang di atas orang sebelum uji beban dan retensi.
@@ -36,7 +37,7 @@ Cetak satu per file di STL. Acuan ukuran 01 adalah 94 × 160 × 60. Atap 02 sepa
 
 Repo [hairift/CCTV-IoT](https://github.com/hairift/CCTV-IoT/blob/e729718c77d2997501a1b45133b0a88dc93c141a/AI-CCTV-IoT.h#L74) memilih AI Thinker dan menonaktifkan INCLUDE_PERIPH. Untuk servo dan PIR aktifkan fitur itu, kompilasi ulang dan cocokkan konfigurasi pin, microSD, UART, dukungan dua sensor dan sumber daya dengan rangkaian nyata. Firmware tidak diubah. Jangan menganggap keluaran papan daya cukup untuk dua servo, IR dan kamera sekaligus. Ukur kebutuhan arus puncak dan cocokkan dengan spesifikasi perangkat. Acuan [DFR0559](https://wiki.dfrobot.com/dfr0559/) dan [video](https://www.youtube.com/watch?v=Ul0h5Maeoeg).
 
-- Sepuluh STL utama dan tiga sampel dibaca ulang dengan trimesh. Masing-masing satu volume tertutup. QA.json merekam pemeriksaan Blender per komponen. Peringatan posisi Z berasal dari koordinat rakitan.
+- Empat belas STL utama dan empat sampel dibaca ulang dengan trimesh. Masing-masing satu volume tertutup. QA.json merekam pemeriksaan Blender per komponen. Peringatan posisi Z berasal dari koordinat rakitan.
 - Uji irisan geometri memakai pan −60, −30, 0, 10, 30, 60° dan tilt −15, 0, 8, 15, 20° terhadap netral. Tidak ditemukan benturan di 30 kombinasi tersebut. Nilai ini bukan batas operasi terjamin. Pengujian tidak mencakup semua pengikat, sambungan, kabel, variasi modul atau deformasi.
-- Di Blender, koleksi STL berisi komponen cetak. Hardware berisi perkiraan bentuk komponen. Putar objek Fork pada Z dan Head pada X. Solar mengatur engsel pada X relatif terhadap 12°. Render awal memakai pan 10° dan tilt 8°.
-- Untuk membuat ulang, jalankan python model.py dengan Python 3.11, manifold3d 4.0, numpy dan trimesh 5.2.6. Lalu jalankan blender -b -P studio.py memakai Blender 5.3.1 dari direktori paket. Simpan perubahan manual dengan nama lain karena proses ini menulis ulang keluaran. Setelah perubahan geometri periksa ulang QA.
+- Di Blender, koleksi STL berisi komponen cetak. Hardware berisi perkiraan bentuk komponen. Putar objek Fork pada Z dan Head pada X. Solar mengatur engsel pada X relatif terhadap 12°. Posisi awal netral. Lihat [pilihan tampilan](Kabel.md) dan gunakan CCTV-Edit.blend untuk memindah bagian tanpa keyframe.
+- [Cara membuat ulang model](README.md#membuat-ulang-model) mencakup generator kabel dan versi bebas keyframe.

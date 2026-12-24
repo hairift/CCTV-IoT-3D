@@ -67,9 +67,43 @@ for i,j in signs:case-=C(i*12,79,j*12,1.7,10,'y')
 for z in range(-10,11,5):
  dx=math.sqrt(144-z*z)
  case-=hull(C(-dx,79,z,1.6,10,'y'),C(dx,79,z,1.6,10,'y'))
-case-=C(27,79,1,SWITCH/2,12,'y')+C(-27,79,1,5,12,'y')
+case-=C(27,79,1,SWITCH/2,12,'y')+B(-27,79,8,16,12,48)
+# Removable split feedthrough, held by the roof. Insert bottom to top.
+def port(z0,z1):
+ z=(z0+z1)/2
+ m=B(-27,78.5,z,15.4,7.6,z1-z0)
+ for y in (75.7,81.3):
+  m+=B(-27,y,z,20,2,z1-z0)
+ for h in (-8,4,16):m-=C(-27,78.5,h,3.2,12,'y')
+ return m
+for i,(a,b) in enumerate([(-16,-8),(-8,4),(4,16),(16,27.6)]):
+ put(['11_Base','12_Pan','13_Tilt','14_Cap'][i],port(a,b),'slate' if i%2==0 else 'ink',rot=(90,0,0))
+for label,h,color in [('PAN',-8,'cyan'),('TILT',4,'amber'),('PV',16,'lime')]:
+ viz('J '+label,B(-27,56,h,9,12,6),color)
+ viz('Sleeve '+label,C(-27,78.5,h,3,10,'y')-C(-27,78.5,h,2.25,12,'y'),'ink')
+# Open saddle. Thread a removable tie vertically behind the cable.
+def saddle(x,y,z):
+ return B(x-3,y,z,7,10,12)-B(x-3,y,z,2.2,5,16)
+
 viz('Fan 3010',B(0,72,0,30,10,30),'ink')
 viz('Switch',C(27,79,1,6,10,'y'),'metal')
+# Tie slots on the inner wall behind each connector.
+for z in (-8,4,16):
+ case+=B(-33.8,67,z,7.4,9,10)-B(-33.4,67,z,2.2,5,14)
+# Removable 3.5 mm ties, for visual assembly only.
+def tie(name,x,y,z,cx,group,height=6):
+ if name.startswith('inner'):
+  strap=B(-29.05,y,z,9.5,3.5,11.8)-B(-29.05,y,z,7.9,6,10.2)
+  viz('Tie '+name,strap,'ink',group)
+  return
+ def rounded(extra):
+  return hull(*[C(xx,y,z+sg*height,1.2+extra,3.5 if extra else 6,'y',24)
+                for xx in ((x+1.6,cx+.75) if cx>x else (x-1.6,cx+1.25)) for sg in (-1,1)])
+ viz('Tie '+name,rounded(.8)-rounded(0),'ink',group)
+for z in (-8,4,16):tie('inner '+str(z),-33.4,67,z,-27,'Head',5)
+for y in (6,33):tie('tilt '+str(y),-68,y,-28,-78,'Fork')
+tie('pan',-22,68,-90,-32,'Wall')
+for y in (92,125):tie('PV '+str(y),-16,y,96,-26,'Wall')
 # pivot
 def horn(a,p):
  return U(C(*p,4.6,22,a),*[C(*np.add(p,(i*10,j*10,0) if a=='z' else (0,i*10,j*10)),1.7,22,a) for i,j in [(0,1),(0,-1),(1,0),(-1,0)]])
@@ -125,6 +159,7 @@ fork+=side([(-22,-63),(41,-63),(14,4),(-14,4)],55,6)+C(55,0,0,14.56,6,'x')
 fork-=C(55,0,0,2.25,14,'x')
 fork-=side([(-14,-54),(28,-54),(9,-17),(-11,-17)],55,12)
 put('05_Yoke',fork,'slate','Fork')
+for y in (6,33):post+=saddle(-65,y,-28)
 put('06_Tilt',post,'slate','Fork',(0,90,0))
 put('07_Bushing',C(49.5,0,0,7,4.6,'x')-C(49.5,0,0,2.35,8,'x'),'gold','Fork',(0,90,0))
 viz('Pivot',C(59.7,0,0,4,3.4,'x')-C(61,0,0,1.8,2,'x',6),'metal','Fork')
@@ -139,6 +174,7 @@ for i in (-1,1):
  arm+=web
 wall=R(0,-98,0,82,86,8,9).rotate((90,0,0)).translate((0,155,0))
 for i,j in signs:wall-=C(i*31,155,-98+j*32,2.8,14,'y')
+arm+=saddle(-19,68,-90)
 put('08_WallArm',arm+wall,'slate','Wall',(-90,0,0))
 # independent solar bracket. hinge along X
 br=R(0,95,0,72,68,7,8).rotate((90,0,0)).translate((0,155.5,0))
@@ -147,6 +183,7 @@ br+=B(0,105,96,26,96,12)+side([(60,93),(153,65),(153,94)],0,8)
 for i in [-1,1]:
  br+=B(i*10,52,96,6,20,12)+C(i*10,42,96,10,6,'x')
 br-=B(0,45,96,14,31,26)+C(0,42,96,2.8,40,'x')
+for y in (92,125):br+=saddle(-13,y,96)
 put('09_SolarArm',br,'slate','Solar',(-90,0,0))
 def hinge(m):return m.rotate((12,0,0)).translate((0,42,96))
 plate=R(0,0,20,106,166,4,6)+B(0,0,10,13,16,20)+C(0,0,0,10,13,'x')
@@ -175,7 +212,11 @@ def coupon(n,m):
  q=tm.load_mesh(f);assert q.is_volume and q.body_count==1
 coupon('A_Front',(case^B(0,-73,1,88,14,49)).rotate((-90,0,0)))
 coupon('B_Servo',B(0,10,0,32,62,3)-servo_cut())
-coupon('C_Side',B(0,0,0,55,24,3)-C(-16,0,0,PIR/2,6)-C(0,0,0,SWITCH/2,6)-C(16,0,0,5,6))
+coupon('C_Side',B(0,0,0,40,24,3)-C(-10,0,0,PIR/2,6)-C(10,0,0,SWITCH/2,6))
+coupon('D_Port',(B(-27,78.5,4,31,3,48)-B(-27,79,8,16,12,48)).rotate((90,0,0)))
+from harness import build
+build(root,parts,comp)
+
 # motion sampling in assembly frame
 groups={n:g for n,c,g,*_ in data}
 allm={**parts,**comp}
