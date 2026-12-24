@@ -2,7 +2,7 @@
 
 Desain mandiri berdasarkan referensi visual dan skema Max Imagination. Seluruh ukuran dalam mm. Belum dicetak atau diuji dengan perangkat keras. Pakai di tempat kering dan terlindung. Ventilasi dan bukaan optik tidak kedap hujan.
 
-![Rakitan](Rakitan.png)
+![Rakitan](Foto/Rakitan.png)
 
 ## Mulai dengan enam cetakan uji
 
@@ -33,7 +33,7 @@ Cetak satu per file di STL. Acuan ukuran 01 adalah 94 × 160 × 77,5. Atap 02 se
 6. **Dinding dan panel.** 08 dan 09 dipasang terpisah pada bidang yang sama. Pusat pelat 09 berada 193 di atas pusat pelat 08. Pola empat lubang Ø5,6 masing-masing 62 × 64 dan 52 × 48. Tentukan angkur sesuai material dinding dan beban. Satukan 10 ke 09 dengan M5 × 35, ring dan mur pengunci. Model ditampilkan pada 12°. Periksa engsel dapat menahan panel. Panel contoh 100 × 160, pola 88 × 144, empat lubang slot diagonal lebar 4 untuk M3. Periksa sisi belakang dan jalur kabel sebelum memasang. Jangan mengebor sel surya.
 7. **Uji meja.** Putar secara perlahan dahulu dengan daya mati dan tanpa memaksa gear. Cek torsi, panas, kelonggaran, pantulan IR, aliran udara, bidang pandang, tarikan kabel, dan posisi saat boot. Mulai dengan rentang servo kecil. Jangan memasang di atas orang sebelum uji beban dan retensi.
 
-![Interior dengan contoh ukuran elektronik](Interior.png)
+![Interior dengan contoh ukuran elektronik](Foto/Interior.png)
 
 ## Firmware dan batas verifikasi
 

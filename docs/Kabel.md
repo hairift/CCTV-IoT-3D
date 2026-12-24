@@ -1,6 +1,6 @@
 # Jalur kabel dan akses servis
 
-![Jalur belakang](Kabel.png)
+![Jalur belakang](Foto/Kabel.png)
 
 Lihat kamera dari belakang, dengan kipas menghadap Anda. Tiga kabel masuk lewat blok hitam **di kanan kipas**. Tiap warna menandai satu bundel. Warna ini tidak menunjukkan polaritas atau nomor pin.
 
@@ -12,7 +12,7 @@ Lihat kamera dari belakang, dengan kipas menghadap Anda. Tiga kabel masuk lewat 
 
 Jalur K4–K6 untuk mic, amplifier dan speaker dijelaskan di [panduan S3 dan audio](S3-Audio.md).
 
-![Jalur kabel tanpa casing](Jalur.png)
+![Jalur kabel tanpa casing](Foto/Jalur.png)
 
 ## Menelusuri kabel
 
@@ -25,9 +25,9 @@ Gunakan delapan pengikat lepas-pasang sesuai ukuran celah 5 × 2,2 mm, misalnya 
 
 ## Blok masuk yang bisa dibuka
 
-![Tampilan port, selongsong dan konektor](Port.png)
+![Tampilan port, selongsong dan konektor](Foto/Port.png)
 
-Cetak [D_Port](Uji/D_Port.stl) dan komponen 11–14 terlebih dahulu. Coba susun pada sampel dengan kabel asli. Lebar bukaan 16 mm, lebar leher blok 15,4 mm dan diameter saluran 6,4 mm. Model mengasumsikan selongsong lunak belah dengan diameter luar 6 mm dan dalam 4,5 mm. Kabel servo pipih atau konektor berbeda mungkin memerlukan perubahan ukuran.
+Cetak [D_Port](../STL/Uji/D_Port.stl) dan komponen 11–14 terlebih dahulu. Coba susun pada sampel dengan kabel asli. Lebar bukaan 16 mm, lebar leher blok 15,4 mm dan diameter saluran 6,4 mm. Model mengasumsikan selongsong lunak belah dengan diameter luar 6 mm dan dalam 4,5 mm. Kabel servo pipih atau konektor berbeda mungkin memerlukan perubahan ukuran.
 
 **Urutan dari bawah ke atas**
 
@@ -38,7 +38,7 @@ Cetak [D_Port](Uji/D_Port.stl) dan komponen 11–14 terlebih dahulu. Coba susun 
 
 Kabel bisa dimasukkan dari atas tanpa memasukkan konektor melalui lubang kecil. Saat servis, isolasi semua sumber daya termasuk baterai dan panel, angkat atap, cabut konektor speaker dan lepaskan baki 18. Lepaskan konektor dan pengikat dalam, lalu keluarkan susunan dari atas. Untuk mengambil kabel bawah, angkat kedua kabel di atasnya dahulu. Lepas sambungan ke baki sebelum mengangkatnya. Baterai ada di bawah baki. Blok ini tidak kedap air.
 
-![Interior](Interior.png)
+![Interior](Foto/Interior.png)
 
 ## Panjang awal dan uji gerak
 
@@ -66,6 +66,6 @@ Tabel ini mencakup tiga bundel dari luar casing. Jalur servo di dalam menunjukka
 
 Ketik nomor frame di Timeline. Gunakan Home untuk membingkai objek, atau pilih objek lalu tekan titik pada numpad. Buka koleksi K1 hingga K6 di Outliner untuk menyembunyikan masing-masing bundel dengan ikon mata. Pilih kabel dan tekan Tab untuk mengubah titik kurva. Kontrol Fork pada Z, Head pada X dan Solar pada X menggerakkan sebagian titik kabel. Kurva bisa memanjang secara visual dan belum menyimulasikan sifat kabel asli.
 
-![Susunan komponen](Bongkar.png)
+![Susunan komponen](Foto/Bongkar.png)
 
 Gunakan **CCTV-Edit.blend** untuk membongkar sendiri. Pilih bagian lalu tekan G dan salah satu sumbu X, Y, Z. Tekan R untuk memutar, H untuk menyembunyikan dan Alt+H untuk menampilkan kembali. Simpan salinan sebelum bereksperimen. Kabel mengikuti kontrol grup, sehingga titik ujung perlu disesuaikan jika motor atau papan digeser sendiri.

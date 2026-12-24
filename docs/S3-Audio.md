@@ -2,13 +2,13 @@
 
 **Dilihat dari depan, lensa berada di tengah dua IR.** Papan S3 berdiri di belakang lensa. Mikrofon menghadap depan melalui lubang kecil di bawah IR kiri. Speaker berada di dalam bodi, tepat di bawah kisi atap bagian belakang. Amplifier dipasang di sebelah kanan papan daya jika dilihat dari depan.
 
-![Posisi modul kamera, S3 dan mikrofon](Kamera.png)
+![Posisi modul kamera, S3 dan mikrofon](Foto/Kamera.png)
 
-![Ukuran dan penampang](Posisi.svg)
+![Ukuran dan penampang](Foto/Posisi.svg)
 
 ## Kamera dan papan S3
 
-1. Cetak [sampel A](Uji/A_Front.stl), [sampel E](Uji/E_S3Rails.stl), [dudukan 15](STL/15_LensSeat.stl) dan [baki 16](STL/16_S3Tray.stl) terlebih dahulu. A menguji muka, E menguji kaki baki. Keduanya merupakan sampel terpisah. Coba baki dengan pin dan konektor yang benar-benar akan dipakai.
+1. Cetak [sampel A](../STL/Uji/A_Front.stl), [sampel E](../STL/Uji/E_S3Rails.stl), [dudukan 15](../STL/15_LensSeat.stl) dan [baki 16](../STL/16_S3Tray.stl) terlebih dahulu. A menguji muka, E menguji kaki baki. Keduanya merupakan sampel terpisah. Coba baki dengan pin dan konektor yang benar-benar akan dipakai.
 2. Pusatkan dudukan 15 pada sisi dalam panel depan. Celah terbuka menghadap bawah. Arahkan lensa ke luar melewati lubang Ø13 pada 01 dan 03. Sumbu lensa berada 40 mm dari bidang terbawah bodi, 47 mm dari tepi kiri. Jarak ke setiap pusat IR adalah 27 mm. Gunakan perapat hitam tipis di sekeliling lensa dan pita perekat tipis yang dapat dilepas pada tepi kokoh. Dudukan ini tidak mengunci sendiri.
 3. Letakkan kepala kamera pada bukaan selebar 14,6 mm. Model memakai sensor contoh 14 × 14 mm dan barrel Ø12,1 mm. Cek pusat sensor, tinggi barrel dan bidang pandang dengan casing terpasang sebelum merekatkan. Jangan tekan kaca atau pita fleksibel.
 4. Pasang PCB pada sisi baki 16 yang menghadap lensa, dengan bantalan isolasi pada dua palang. Gunakan pengikat tipis pada pasangan celah 2,6 × 3,6 mm yang bebas komponen atau pengikat tepi yang cocok dengan modul. Dua posisi slot tersedia pada jarak 15,9 dan 23 mm dari sumbu tengah. Pastikan S3 dan soket tidak tertutup. Contoh memakai PCB **27 × 40 × 1,6 mm** dengan USB di bawah, bukan ukuran papan pengguna yang telah dikonfirmasi.
@@ -17,13 +17,13 @@
 
 ## Mikrofon, penguat dan speaker
 
-![Jalur audio dengan baki speaker disembunyikan](Audio.png)
+![Jalur audio dengan baki speaker disembunyikan](Foto/Audio.png)
 
 | Modul | Lokasi dan cara pasang |
 | --- | --- |
-| INMP441 bulat Ø14 | Pasang [17](STL/17_INMP441.stl) di dalam panel depan di balik port Ø4,3 mm. Ceruk Ø15,2 mm. Sejajarkan **lubang akustik PCB** dengan port menggunakan gasket berlubang, lalu pasang bantalan tepi dan perekat lepas. Celah kabel menghadap pusat bodi. Cocokkan jika port PCB tidak di tengah. |
-| MAX98357A 18 × 19 | Letakkan di sayap kanan [04](STL/04_PowerDeck.stl) menggunakan alas isolasi sekitar 2,2 mm dan pita pengikat lewat kedua slot. Terminal speaker menghadap belakang. Jaga jarak dari sekrup sumbu tilt. |
-| Speaker kotak 70 × 30 × 20 | Letakkan mendatar pada [baki 18](STL/18_SpeakerTray.stl). Rongga nominal 71,2 × 31 mm. Arahkan membran ke atas, terminal ke lubang di kanan depan baki. Uji dengan [sampel F](Uji/F_Speaker.stl). |
+| INMP441 bulat Ø14 | Pasang [17](../STL/17_INMP441.stl) di dalam panel depan di balik port Ø4,3 mm. Ceruk Ø15,2 mm. Sejajarkan **lubang akustik PCB** dengan port menggunakan gasket berlubang, lalu pasang bantalan tepi dan perekat lepas. Celah kabel menghadap pusat bodi. Cocokkan jika port PCB tidak di tengah. |
+| MAX98357A 18 × 19 | Letakkan di sayap kanan [04](../STL/04_PowerDeck.stl) menggunakan alas isolasi sekitar 2,2 mm dan pita pengikat lewat kedua slot. Terminal speaker menghadap belakang. Jaga jarak dari sekrup sumbu tilt. |
+| Speaker kotak 70 × 30 × 20 | Letakkan mendatar pada [baki 18](../STL/18_SpeakerTray.stl). Rongga nominal 71,2 × 31 mm. Arahkan membran ke atas, terminal ke lubang di kanan depan baki. Uji dengan [sampel F](../STL/Uji/F_Speaker.stl). |
 
 Ukurannya mengikuti speaker MrGreat R2 dan Riri, mic bulat yang dikonfirmasi, serta contoh penguat MAX98357 dalam model Riri. Varian speaker bulat Ø50 MrGreat Revisi2027 memerlukan baki berbeda.
 
