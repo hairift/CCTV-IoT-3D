@@ -10,7 +10,9 @@ Lihat kamera dari belakang, dengan kipas menghadap Anda. Tiga kabel masuk lewat 
 | Tengah · jingga | K2 · TILT | Dua pada tiang servo samping 06 | J TILT → jalur kontrol menuju ESP32 |
 | Bawah · biru | K1 · PAN | Satu pada lengan dinding 08 | J PAN → jalur kontrol menuju ESP32 |
 
-![Tiga bundel tanpa casing](Jalur.png)
+Jalur K4–K6 untuk mic, amplifier dan speaker dijelaskan di [panduan S3 dan audio](S3-Audio.md).
+
+![Jalur kabel tanpa casing](Jalur.png)
 
 ## Menelusuri kabel
 
@@ -34,7 +36,7 @@ Cetak [D_Port](Uji/D_Port.stl) dan komponen 11–14 terlebih dahulu. Coba susun 
 3. Letakkan kabel tilt, lalu geser 13_Tilt.
 4. Letakkan kabel PV, pasang 14_Cap, lalu tutup atap. Atap menahan tumpukan.
 
-Kabel bisa dimasukkan dari atas tanpa memasukkan konektor melalui lubang kecil. Saat servis, isolasi semua sumber daya termasuk baterai dan panel, buka atap, lepaskan konektor dan pengikat dalam, lalu keluarkan susunan dari atas. Untuk mengambil kabel bawah, angkat kedua kabel di atasnya dahulu. Lepas sambungan ke baki sebelum mengangkatnya. Baterai ada di bawah baki. Blok ini tidak kedap air.
+Kabel bisa dimasukkan dari atas tanpa memasukkan konektor melalui lubang kecil. Saat servis, isolasi semua sumber daya termasuk baterai dan panel, angkat atap sedikit dan cabut konektor speaker, lepaskan konektor dan pengikat dalam, lalu keluarkan susunan dari atas. Untuk mengambil kabel bawah, angkat kedua kabel di atasnya dahulu. Lepas sambungan ke baki sebelum mengangkatnya. Baterai ada di bawah baki. Blok ini tidak kedap air.
 
 ![Interior](Interior.png)
 
@@ -42,25 +44,27 @@ Kabel bisa dimasukkan dari atas tanpa memasukkan konektor melalui lubang kecil. 
 
 | Bundel | Sumber sampai konektor di dalam | Konektor ke area papan |
 | --- | ---: | ---: |
-| K1 · PAN | 331 mm | 142 mm |
-| K2 · TILT | 249 mm | 150 mm |
+| K1 · PAN | 331 mm | 135 mm |
+| K2 · TILT | 249 mm | 139 mm |
 | K3 · PV | 336 mm | 46 mm |
 
 Angka merupakan panjang garis tengah kurva saat netral. **Jangan langsung memotong kabel sesuai tabel.** Coba dengan tali atau kabel lebih panjang dan periksa posisi ekstrem, panjang terminasi, radius tekuk menurut spesifikasi kabel serta ruang membuka casing. Uji tiap sumbu perlahan lalu kombinasi keduanya. Bila kabel menegang, menyentuh kipas atau tersangkut, ubah kelonggaran dan batasi gerak sebelum melanjutkan.
 
-Model hanya menunjukkan rute mekanik tiga bundel utama. Jalur servo di dalam menunjukkan arah sinyal. Cabang suplai daya servo, pin, polaritas, sambungan baterai, PIR, kipas dan IR tidak dimodelkan. Titik akhir di papan adalah perkiraan lokasi, bukan petunjuk menyambung daya servo ke GPIO. Periksa skema elektronik dan spesifikasi perangkat masing-masing.
+Tabel ini mencakup tiga bundel dari luar casing. Jalur servo di dalam menunjukkan arah sinyal. Cabang suplai daya servo, pin, polaritas, sambungan baterai, PIR, kipas dan IR tidak dimodelkan. Titik akhir di papan adalah perkiraan lokasi, bukan petunjuk menyambung daya servo ke GPIO. Periksa skema elektronik dan spesifikasi perangkat masing-masing.
 
 ## Membongkar di Blender
 
 | Frame CCTV.blend | Tampilan |
 | ---: | --- |
 | 1 atau 150 | Rakitan lengkap |
+| 20 | Lensa, IR, FPC, S3 dan mic |
+| 30 | Audio dan konektor |
 | 40 | Casing terbuka, kabel luar dipotong secara visual |
 | 70 | Jalur lengkap dengan casing disembunyikan |
 | 90 | Blok masuk, pengikat dan tiga konektor |
 | 110 | Komponen kepala dipisahkan untuk inspeksi |
 
-Ketik nomor frame di Timeline. Gunakan Home untuk membingkai objek, atau pilih objek lalu tekan titik pada numpad. Buka koleksi K1, K2, K3 di Outliner untuk menyembunyikan masing-masing bundel dengan ikon mata. Pilih kabel dan tekan Tab untuk mengubah titik kurva. Kontrol Fork pada Z, Head pada X dan Solar pada X menggerakkan sebagian titik kabel. Kurva bisa memanjang secara visual dan belum menyimulasikan sifat kabel asli.
+Ketik nomor frame di Timeline. Gunakan Home untuk membingkai objek, atau pilih objek lalu tekan titik pada numpad. Buka koleksi K1 hingga K6 di Outliner untuk menyembunyikan masing-masing bundel dengan ikon mata. Pilih kabel dan tekan Tab untuk mengubah titik kurva. Kontrol Fork pada Z, Head pada X dan Solar pada X menggerakkan sebagian titik kabel. Kurva bisa memanjang secara visual dan belum menyimulasikan sifat kabel asli.
 
 ![Susunan komponen](Bongkar.png)
 

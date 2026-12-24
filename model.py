@@ -40,23 +40,56 @@ for x in [-27,0,27]:
  r=(IR if x else LENS)/2
  hole=C(x,-80,8,r,14,'y')
  case-=hole;mask-=hole
- viz('Barrel '+str(x),C(x,-80,8,r-.45,7,'y'))
+ viz('Barrel '+str(x),C(x,-80,8,r-.45,7 if x else 6,'y'))
  viz('Trim '+str(x),C(x,-83.6,8,r-1,1,'y'),'nickel')
  viz('Glass '+str(x),C(x,-84,8,r-2,1,'y')+M.sphere(r-2,48).scale((1,.29,1)).translate((x,-84,8)),'ir' if x else 'glass')
  viz('Pupil '+str(x),C(x,-84.6,8,r*.58,1.2,'y')+M.sphere(r*.58,48).scale((1,.31,1)).translate((x,-85.1,8)),'glass' if x else 'ink')
  if x:viz('IR PCB '+str(x),B(x,-74,8,21,2,24),'pcb')
-# integral board guides, narrow edge lips
-for i in [-1,1]:
- case+=B(i*15,-72,1,2.2,10.4,46)
- for yy in [-73.7,-68.3]:
-  case+=B(i*13.9,yy,1,3.6,2.4,46)
- case+=B(i*13.5,-71.5,-21,5,9,2.4)
+# Separate optical seat, FPC and removable S3 carrier. Nominal board only.
+BOARD_W,BOARD_H=27,40
+sensor= B(0,-74.7,8,14,1.6,14)
+viz('CAM sensor',sensor,'pcb')
+viz('CAM base',B(0,-76.25,8,11,1.5,11),'ink')
+# Open bottom for flex tail, 14.6 mm pocket around sensor
+seat=B(0,-74.4,9,20,5.2,18)-B(0,-74,8,14.6,9,14.6)-B(0,-74,0,14.6,9,6)
+put('15_LensSeat',seat,'slate',rot=(90,0,0))
+# S-shaped flex reference with two rounded transitions
+tape=[(-74.6,1)]
+for a in np.linspace(math.pi,1.5*math.pi,16):tape.append((-72.1+2.5*math.cos(a),-2.8+2.5*math.sin(a)))
+for a in np.linspace(math.pi/2,0,16):tape.append((-65.9+2.5*math.cos(a),-7.8+2.5*math.sin(a)))
+tape.append((-63.4,-8.5))
+strips=[C(0,y,z,.12,10,'x',12) for y,z in tape]
+viz('CAM flex',U(*[hull(a,b) for a,b in zip(strips,strips[1:])]),'gold')
+viz('CAM FPC',B(0,-62,-10,15,3,3),'milk')
+viz('S3 CAM PCB',B(0,-59.7,1,BOARD_W,1.6,BOARD_H),'pcb')
+viz('S3 Shield',B(0,-61.6,10,17,2.2,14),'metal')
+viz('S3 USB',B(0,-62,-17,9,3,6),'nickel')
+for i in (-1,1):
+ viz('S3 headers '+str(i),U(*[C(11.4*i,-60.6,-15+2.54*j,.76,.2,'y',18) for j in range(14)]),'gold')
  case+=B(i*41.2,-49,-9,6,19,16)-C(i*41,-49,-9,7,10,'x')
-viz('AI Thinker',B(0,-71,1,27,2,41),'pcb')
+# Side tongue guides hold sled 16 below the roof. Slide in from above.
+tray=B(0,-55,1,64,3,46)
+for z in (-15,1,17):
+ tray-=B(0,-55,z,54,7,10)
+for i in (-1,1):
+ for x in (15.9,23):
+  for z in (-7,9):tray-=B(i*x,-55,z,2.6,7,3.6)
+ case+=B(i*29.5,-55,-18,8,9,24)-B(i*29.5,-55,-11,12,3.7,22)
+ viz('S3 Pad '+str(i),B(0,-57.7,1+i*8,21,2.4,5),'ink')
+put('16_S3Tray',tray,'slate',rot=(90,0,0))
+# Microphone cartridge behind front acoustic port, below left IR.
+mx,mz=-23,-17
+case-=C(mx,-79,mz,2.15,12,'y')
+mic=C(mx,-74,mz,9.6,6,'y')-C(mx,-73,mz,7.6,6.4,'y')-C(mx,-77,mz,2.15,7,'y')
+mic-=B(mx+9,-72,mz,8,5.8,6)
+put('17_INMP441',mic,'slate',rot=(90,0,0))
+viz('MIC INMP441',C(mx,-74.7,mz,7,2.2,'y')-C(mx,-74.7,mz,.8,4,'y'),'pcb')
+viz('MIC MEMS',B(mx,-72.95,mz,4.7,1.3,3.7),'metal')
 for i in (-1,1):
  case-=C(46*i,-49,-9,PIR/2,10,'x')
  viz('PIR dome '+str(i),M.sphere(6,48).translate((46*i,-49,-9)),'milk')
  viz('PIR board '+str(i),B(i*37,-49,-9,2,23,18),'pcb')
+ if i<0:continue
  for k in range(4):
   x=i*(12+k*5)
   case-=hull(C(x,-79,-22,1.25,10,'y'),C(x+4*i,-79,-15,1.25,10,'y'))
@@ -129,6 +162,34 @@ for i in (-1,1):
 viz('DFR0559',B(0,5,8,33,63,2),'pcb')
 viz('USB',B(0,29,15,14,16,12),'metal')
 viz('Latch',B(0,-50,-26,38,16,2),'pcb')
+# Audio pod opens downward. Roof closes the pocket.
+pod=R(0,0,51.2,86,30,34.4,5)-R(0,0,48,71,22,34,1)
+for i,j in signs:
+ roof-=C(i*39,j*7,31,1.75,10)
+ pod-=C(i*39,j*7,40,1.32,16)
+for k in range(-7,8):
+ h=6+4*math.cos(k*.55)**2
+ pod-=hull(C(k*4.3,-13,50-h,1.18,9,'y'),C(k*4.3,-13,50+h,1.18,9,'y'))
+# Terminal bay and removable roof lead.
+pod-=B(24,10,42,15,6,20)
+roof-=R(24,10,31,12,6,10,2)
+put('18_SpeakerPod',pod,'snow',rot=(180,0,0))
+viz('SPK 70x30x20',B(0,0,49.5,70,20,30),'ink')
+# Indicative acoustic face inside the nominal box.
+def oval(r,y,d):
+ return hull(*[C(x,y,49.5,r,d,'y') for x in (-16,16)])
+viz('SPK rim',oval(11.5,-10.25,.5)-oval(9.5,-10.25,1),'nickel')
+viz('SPK cone',oval(9.5,-10.14,.28),'slate')
+viz('SPK cap',oval(5,-10.4,.24),'ink')
+viz('SPK Terminal',B(24,11.2,41,8,2.4,4),'metal')
+# MAX98357A on right extension. Cable and tie keep clear of battery bosses.
+deck+=R(29,4,4.5,24,29,3,3)
+for yy in (-7,15):deck-=B(30,yy,4.5,5,2.4,8)
+viz('AMP MAX98357',B(30,4,9,18,19,1.6),'violet')
+viz('AMP isolator',B(30,4,7.1,15,16,2.2),'ink')
+viz('AMP IC',B(29,2,10.5,5,5,1.4),'ink')
+viz('AMP Out',B(28,10,12.8,9,6,6),'pcb')
+viz('SPK Plug',B(31,-17,20,8,6,5),'milk')
 put('01_Housing',case)
 put('02_Visor',roof)
 put('03_Fascia',mask,'ink',rot=(90,0,0))
@@ -214,6 +275,8 @@ coupon('A_Front',(case^B(0,-73,1,88,14,49)).rotate((-90,0,0)))
 coupon('B_Servo',B(0,10,0,32,62,3)-servo_cut())
 coupon('C_Side',B(0,0,0,40,24,3)-C(-10,0,0,PIR/2,6)-C(10,0,0,SWITCH/2,6))
 coupon('D_Port',(B(-27,78.5,4,31,3,48)-B(-27,79,8,16,12,48)).rotate((90,0,0)))
+coupon('E_S3Rails',(case^B(0,-55,-16,68,11,32)).rotate((0,0,0)))
+coupon('F_Speaker', (pod^B(0,0,38,90,35,8)))
 from harness import build
 build(root,parts,comp)
 

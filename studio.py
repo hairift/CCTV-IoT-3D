@@ -5,14 +5,14 @@ p=Path(__file__).resolve().parent
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
 s.unit_settings.system='METRIC';s.unit_settings.scale_length=.001;s.unit_settings.length_unit='MILLIMETERS'
-s.render.engine='CYCLES';s.cycles.samples=6;s.cycles.use_denoising=True;s.cycles.max_bounces=4
-s.render.resolution_x=1400;s.render.resolution_y=1400;s.render.resolution_percentage=50 if 'test' in sys.argv else 100
+s.render.engine='CYCLES';s.cycles.samples=4;s.cycles.use_denoising=True;s.cycles.max_bounces=4
+s.render.resolution_x=1080;s.render.resolution_y=1080;s.render.resolution_percentage=50 if 'test' in sys.argv else 100
 s.world=b.data.worlds.new('Studio');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.48,.56,.7,1)
 def col(n):
  c=b.data.collections.new(n);s.collection.children.link(c);return c
 studio=col('Studio');printable=col('STL | millimeters');mock=col('Hardware | reference only')
 mats={}
-for n,h in dict(cyan='00B9FF',amber='FF7315',lime='85E431',snow='E9EDEB',slate='344353',ink='151C25',ir='452632',glass='164774',milk='FEFDF5',metal='A4ACB3',nickel='677782',red='FF240C',pcb='126052',cell='BF5837',gold='DB792B',pv='12325B',bg='A8B7C5').items():
+for n,h in dict(violet='9352EF',pink='F54287',yellow='FFCD20',cyan='00B9FF',amber='FF7315',lime='85E431',snow='E9EDEB',slate='344353',ink='151C25',ir='452632',glass='164774',milk='FEFDF5',metal='A4ACB3',nickel='677782',red='FF240C',pcb='126052',cell='BF5837',gold='DB792B',pv='12325B',bg='A8B7C5').items():
  m=b.data.materials.new(n);m.use_nodes=True
  bs=m.node_tree.nodes.get('Principled BSDF')
  m.diffuse_color=bs.inputs['Base Color'].default_value=tuple((int(h[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
@@ -57,7 +57,7 @@ def render(n):
  s.render.filepath=str(p/(n+'.png'));b.ops.render.render(write_still=True)
 # Editable Bezier bundles. Each hook attaches a section to its mechanical group.
 b.context.view_layer.update()
-wirecols={k:col(k) for k in ('K1 | PAN - biru','K2 | TILT - jingga','K3 | PV - hijau')}
+wirecols={k:col(k) for k in ('K1 | PAN - biru','K2 | TILT - jingga','K3 | PV - hijau','K4 | MIC - merah muda','K5 | AMP - ungu','K6 | SPK - kuning')}
 wires={}
 tails={}
 for n,(c,r,h,length) in json.loads((p/'routes.json').read_text()).items():
@@ -92,10 +92,16 @@ for n,(c,r,h,length) in json.loads((p/'routes.json').read_text()).items():
   stub.materials.append(mats[c]);tails[obj.name]=obj
 # Staged views. The hardware and printable meshes remain independent.
 s.frame_start=1;s.frame_end=150
-poses={1:'RAKITAN',40:'BUKA ATAP',70:'JALUR KABEL',90:'PORT BELAKANG',110:'BONGKAR',150:'UTUH'}
+poses={1:'RAKITAN',20:'S3 + LENSA',30:'AUDIO',40:'BUKA ATAP',70:'JALUR KABEL',90:'PORT BELAKANG',110:'BONGKAR',150:'UTUH'}
 for fr,title in poses.items():s.timeline_markers.new(title,frame=fr)
 inside={n for n,o in obs.items() if o.parent==axes['Head'] and n!='02_Visor' and not n.startswith('Roof bolt')}
+camera_parts=('S3 ','CAM ','15_','16_','Barrel 0','Glass 0','Trim 0','Pupil 0')
+audio_parts=('17_','MIC ','AMP ','SPK ')
 def explode(n):
+ if n.startswith(('18_','SPK 70','SPK rim','SPK cone','SPK cap','SPK Terminal')):return (0,0,136)
+ if n.startswith(('AMP ','SPK Plug')):return (0,0,77)
+ if n.startswith(('17_','MIC ','15_')):return (0,-36,0)
+ if n.startswith(('CAM ','S3 ','16_')):return (0,0,53)
  if n=='02_Visor' or n.startswith('Roof bolt'):return (0,0,136)
  if n in ['04_PowerDeck','DFR0559','USB']:return (0,0,77)
  if n.startswith('Cell'):return (0,0,42)
@@ -103,15 +109,16 @@ def explode(n):
  if n.startswith(('Sleeve','J ')):return (0,19,0)
  if n=='Fan 3010' or n=='Switch':return (0,44,0)
  if n=='03_Fascia':return (0,-52,0)
- if n=='AI Thinker':return (0,-25,0)
  if n.startswith(('Barrel','Pupil','Glass','IR PCB','Trim','Status')):return (0,-61,0)
  return (0,0,0)
 for n,o in {**obs,**wires,**tails}.items():
  start=o.location.copy()
  for fr in poses:
   shown=n not in tails
-  if fr==40:shown=n in tails or n in inside or ('loom' in n or 'input' in n)
-  if fr==70:shown=n in wires or n.startswith(('J ','Sleeve','Pan servo','Tilt servo','Panel','AI Thinker','DFR0559','10_','11_','12_','13_','14_'))
+  if fr==20:shown=n.startswith(camera_parts+('IR PCB','Barrel','Pupil','Trim','Glass','MIC ','17_'))
+  if fr==30:shown=n.startswith(audio_parts+('S3 ','CAM ','04_','DFR0559','USB'))
+  if fr==40:shown=(n in tails or n in inside or ('loom' in n or 'input' in n)) and not n.startswith(('18_','SPK 70','SPK rim','SPK cone','SPK cap','SPK Terminal','SPK / input'))
+  if fr==70:shown=n in wires or n.startswith(('J ','Sleeve','Pan servo','Tilt servo','Panel','S3 ','CAM ','AMP ','MIC ','SPK ','DFR0559','10_','11_','12_','13_','14_'))
   if fr==90:shown=n in tails or n.startswith(('J ','Sleeve','11_','12_','13_','14_','Tie inner'))
   if fr==110:shown=o.parent==axes['Head']
   o.hide_viewport=o.hide_render=not shown
@@ -130,9 +137,9 @@ for action in b.data.actions:
      for k in fc.keyframe_points:k.interpolation='CONSTANT'
 s.frame_set(1)
 readme=b.data.texts.new('MULAI DI SINI')
-readme.write("""1 = rakitan | 40 = isi casing | 70 = kabel | 90 = port | 110 = bongkar | 150 = utuh.
+readme.write("""1 = rakitan | 20 = kamera S3 | 30 = audio | 40 = isi casing | 70 = kabel | 90 = port | 110 = bongkar | 150 = utuh.
 Ganti nomor frame di Timeline. Home di viewport untuk membingkai objek.
-K1 biru pan, K2 jingga tilt, K3 hijau panel. Matikan ikon mata koleksi untuk memisahkan jalur.
+K4 mic, K5 amplifier, K6 speaker. K1 biru pan, K2 jingga tilt, K3 hijau panel. Matikan ikon mata koleksi untuk memisahkan jalur.
 Klik objek lalu H untuk menyembunyikan, Alt H untuk kembali. Tab pada kabel untuk menyunting kurva.
 Kontrol Fork Z, Head X, Solar X menggerakkan ujung kabel. Bentuk lentur hanya ilustrasi.
 Untuk menyunting posisi komponen secara bebas gunakan Object > Animation > Clear Animation Data pada salinan.
@@ -147,12 +154,16 @@ s.render.filepath='//Kabel.png'
 b.ops.wm.save_as_mainfile(filepath=str(p/'CCTV.blend'))
 if 'saveonly' in sys.argv:sys.exit(0)
 for name,fr,pos,ctr,width in [
+ ('Kamera',20,(140,-310,77),(0,-64,0),94),
+ ('Audio',30,(200,-300,206),(0,-21,16),154),
  ('Kabel',1,(-350,575,190),(-5,38,0),392),
- ('Interior',40,(-155,245,520),(0,0,0),218),
- ('Bongkar',110,(-435,335,230),(0,-7,55),340),
+ ('Interior',40,(142,-196,525),(0,0,0),218),
+ ('Bongkar',110,(-435,335,230),(0,-7,70),380),
  ('Rakitan',1,(430,-550,206),(0,31,0),390),
  ('Jalur',70,(-350,575,190),(-5,38,0),392),
  ('Port',90,(-120,135,55),(-27,68,4),72)]:
+ if name=='Port' and 'refresh' in sys.argv:continue
+ if 'quick' in sys.argv and name not in ['Kamera','Audio','Rakitan','Interior']:continue
  if 'portonly' in sys.argv and name!='Port':continue
- if 'test' in sys.argv and name not in ['Kabel','Bongkar','Interior']:continue
+ if 'test' in sys.argv and name not in ['Kamera','Audio','Rakitan','Interior']:continue
  s.frame_set(fr);view(pos,ctr,width);render(name)

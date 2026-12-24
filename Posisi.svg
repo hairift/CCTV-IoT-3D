@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590">
+<title>Letak lensa dan susunan modul ESP32-S3 CAM</title>
+<desc>Lubang lensa di tengah, 40 mm dari bawah. Penampang menampilkan lensa di depan PCB S3 dengan pita mengarah ke bawah.</desc>
+<defs>
+  <marker id="tip" orient="auto-start-reverse" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0 6 3 0 6z" fill="#486278"/></marker>
+  <g id="ir"><circle r="52" fill="#647991"/><circle r="44" fill="#141e2c"/><circle r="34" fill="#733e51"/><circle r="19" fill="#9c637b"/></g>
+</defs>
+<rect width="1120" height="590" fill="#f6f8fa"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#172f44">
+ <g font-weight="700" font-size="24"><text x="46" y="48">Muka kamera</text><text x="635" y="48">Potongan tengah</text></g>
+ <g fill="#486278"><text x="46" y="79">Bodi tanpa atap · semua ukuran dalam mm</text><text x="635" y="79">Arah pandang ke kiri · skema pemasangan</text></g>
+ <path d="M596 29V504" stroke="#d1dce3"/>
+ <!-- 5 px per millimetre, origin of optical centre (290,246) -->
+ <path d="M55 146H525V386L465 446H115L55 386Z" fill="#e3ebf0" stroke="#567083" stroke-width="2"/>
+ <rect x="85" y="176" width="410" height="140" rx="70" fill="#25384c"/>
+ <use href="#ir" transform="translate(155 246)"/><use href="#ir" transform="translate(425 246)"/>
+ <circle cx="290" cy="246" r="32.5" fill="#48cfe5"/><circle cx="290" cy="246" r="25" fill="#132331"/><circle cx="283" cy="238" r="7" fill="#72a8cc"/>
+ <circle cx="175" cy="371" r="10.75" fill="#bb336d"/><circle cx="290" cy="376" r="13.25" fill="#e54b36"/>
+ <path d="M350 396l20-35m5 35 20-35m5 35 20-35m5 35 20-35" stroke="#567083" stroke-width="12" stroke-linecap="round"/>
+ <g fill="none" stroke="#486278" stroke-width="1.4">
+  <path d="M155 145V108M290 176V108M425 145V108M55 386V481M525 386V481M525 246H571M465 446H571"/>
+  <g marker-start="url(#tip)" marker-end="url(#tip)"><path d="M158 121H287"/><path d="M293 121H422"/><path d="M58 469H522"/><path d="M556 249V443"/></g>
+  <path d="M175 384V403H97M290 392V417H330"/>
+ </g>
+ <g text-anchor="middle"><text x="222" y="114">27</text><text x="357" y="114">27</text><text x="290" y="491">94</text><text transform="translate(548 346) rotate(-90)">40</text>
+ <text x="155" y="164">IR</text><text x="425" y="164">IR</text><text x="290" y="303" fill="white">Lensa Ø13</text></g>
+ <text x="101" y="396" fill="#972955">Mic</text><text x="334" y="423">LED</text>
+ <!-- longitudinal schematic -->
+ <path d="M735 156V222M735 270V446H1040" stroke="#c0cdda" stroke-width="22" fill="none"/>
+ <path d="M696 211V145H888" stroke="#486278" fill="none"/>
+ <text x="696" y="134">Lensa di tengah dua IR</text>
+ <rect x="672" y="222" width="93" height="48" rx="7" fill="#21394e"/>
+ <rect x="676" y="222" width="8" height="48" rx="4" fill="#24c4db"/>
+ <rect x="765" y="200" width="12" height="92" rx="2" fill="#157963"/>
+ <path d="M746 196H794V208H746" fill="#486278"/>
+ <rect x="880" y="163" width="13" height="259" fill="#157963"/>
+ <rect x="906" y="152" width="22" height="281" fill="#486278"/>
+ <path d="M892 214H906M892 338H906" stroke="#233344" stroke-width="22"/>
+ <rect x="854" y="348" width="26" height="24" fill="#d4dce5" stroke="#486278"/>
+ <path d="M771 292V303Q771 323 791 323H837Q864 323 864 348" stroke="#df8524" stroke-width="8" fill="none"/>
+ <path d="M885 181H1000M917 279H1016M863 363H786M807 324V345" fill="none" stroke="#486278" stroke-width="1.5"/>
+ <text x="937" y="174">PCB S3</text><text x="944" y="272">Baki 16</text><text x="753" y="386">Soket FPC</text><text x="786" y="313" fill="#994e08">Pita</text>
+ <text x="635" y="490">Jarak dinding dalam ke tengah PCB ≈ 17,3</text>
+ <path d="M46 510H1074" stroke="#c3d0dc"/>
+ <text x="46" y="548" font-weight="600">Cek PCB, soket dan panjang pita dengan komponen asli sebelum mencetak casing penuh.</text>
+</g></svg>

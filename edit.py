@@ -7,6 +7,7 @@ s=b.context.scene
 # Check the saved file, including visibility when navigating backwards.
 for frame,required,excluded in [
  (1,'PAN / motor','Potongan PAN'),(40,'Potongan PAN','02_Visor'),
+ (20,'CAM flex','01_Housing'),(30,'AMP MAX98357','18_SpeakerPod'),
  (70,'PV / panel','01_Housing'),(90,'14_Cap','01_Housing'),
  (110,'02_Visor','PV / panel'),(150,'PV / panel','Potongan PAN'),
  (90,'J PV','01_Housing'),(1,'01_Housing','Potongan TILT')]:
@@ -15,7 +16,7 @@ for frame,required,excluded in [
  assert not b.data.objects[excluded].visible_get(),(frame,excluded)
  print(frame,'visible',sum(o.visible_get() for o in s.objects))
  if frame==110:assert b.data.objects['02_Visor'].location.z>130
-assert len([o for o in s.objects if o.type=='CURVE' and o.visible_get()])==6
+assert len([o for o in s.objects if o.type=='CURVE' and o.visible_get()])==10
 for o in list(s.objects):
  o.animation_data_clear()
  if o.name.startswith('Potongan '):
