@@ -1,26 +1,66 @@
-CCTV-IoT-3D
-PROPRIETARY LICENSE
+CCTV-IoT-3D — LISENSI HAK MILIK
+=====================================
 
-Copyright (c) 2026 hairift. All rights reserved.
+Hak Cipta © 2026 Muhammad Arif Triyana.
+Seluruh hak dilindungi.
+Afiliasi — Universitas Catur Insan Cendekia (UCIC), Cirebon, Indonesia.
 
-This notice covers the original materials in CCTV-IoT-3D to the extent
-that hairift holds rights in them, including the models, printable files,
-scripts, renders, documentation and packaged copies.
+1. Ruang lingkup
 
-Public access is provided for inspection. Except as permitted by applicable
-law or by the terms of the hosting platform, no permission is granted to
-use, reproduce, modify, distribute, sublicense, sell or commercially exploit
-these materials, create derivative works, or manufacture physical objects
-from the designs, including by 3D printing, without prior written permission
-from hairift. Technical instructions do not grant such permission.
+“Model” mencakup desain tiga dimensi CCTV-IoT-3D, berkas Blender, komponen STL,
+rakitan, gambar, arsip cetak, data pengujian dan dokumentasi di repositori ini
+sejauh hak atas materi tersebut berada pada Muhammad Arif Triyana (“Pemegang
+Hak”). Ketentuan ini juga mengatur izin pembuatan benda fisik dari Model.
 
-This notice does not restrict rights granted under the GitHub Terms of
-Service, including the ability to view and fork a public repository on
-GitHub. Third-party works, external firmware and dependencies remain subject
-to their respective owners' rights and license terms.
+2. Izin terbatas
 
-The materials are provided as is, without warranties of any kind to the
-extent permitted by law. The prototype has not been physically validated.
+Pengguna yang mendapat persetujuan tertulis Pemegang Hak memperoleh izin
+terbatas, non-eksklusif, tidak dapat dialihkan, tidak dapat disublisensikan,
+dan dapat dicabut. Izin hanya mencakup kegiatan yang disetujui untuk
+keperluan internal Pemegang Hak serta operasional atau riset UCIC. Izin
+mencetak berlaku sebatas jumlah, tujuan, dan penerima yang disetujui.
 
-Permission requests
-https://github.com/hairift/CCTV-IoT-3D/issues
+3. Pembatasan
+
+Di luar izin tertulis tersebut, pengguna tidak diperkenankan untuk
+- menyalin, menerbitkan ulang, mengunggah, atau menyebarluaskan Model,
+  seluruhnya atau sebagian, termasuk dalam format lain,
+- mengubah, mengadaptasi, atau membuat karya turunan dari Model,
+- mencetak, memproduksi, atau memesan pembuatan replika kepada pihak lain,
+- menjual, menyewakan, melisensikan ulang, atau memindahtangankan Model
+  maupun hasil cetaknya, atau menggunakannya untuk tujuan komersial,
+- menghapus pemberitahuan hak cipta, merek, atau atribusi.
+
+Ketentuan ini tidak membatasi hak yang tidak dapat dikesampingkan menurut
+hukum yang berlaku maupun hak yang diberikan melalui ketentuan GitHub
+untuk konten yang ditampilkan secara publik di platform tersebut.
+
+4. Kepemilikan dan hak pihak lain
+
+Akses ke repositori tidak memindahkan kepemilikan. Hak atas kontribusi,
+identitas visual, nama dan merek pihak lain tetap pada pemegang hak
+masing-masing. Izin untuk memakai unsur tersebut harus diperoleh dari
+pihak yang berwenang. Lihat NOTICE untuk keterangan mengenai sumber.
+
+5. Jaminan dan tanggung jawab
+
+Model disediakan sebagaimana adanya. Pemegang Hak tidak menjamin
+kecocokan komponen, keberhasilan pencetakan, kekuatan material, atau
+kinerja hasil rakitan. Pengguna bertanggung jawab menguji kecocokan dan
+keamanan rakitan. Sejauh diizinkan hukum yang berlaku, Pemegang Hak tidak
+bertanggung jawab atas kerugian yang timbul dari penggunaan Model.
+
+6. Penghentian
+
+Izin berakhir apabila pengguna melanggar ketentuan ini atau Pemegang Hak
+mencabut izin. Pengguna harus menghentikan penggunaan dan menghapus
+salinan dalam penguasaannya sesuai kewajiban yang berlaku.
+
+7. Hukum dan kontak
+
+Lisensi ini tunduk pada hukum Republik Indonesia. Sengketa berada dalam
+yurisdiksi pengadilan di Indonesia.
+
+Permohonan izin dan kerja sama dapat ditujukan kepada Muhammad Arif Triyana,
+Universitas Catur Insan Cendekia, Cirebon, Jawa Barat, Indonesia.
+https://github.com/hairift

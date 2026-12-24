@@ -1,6 +1,6 @@
 # Posisi ESP32-S3 CAM dan audio
 
-**Dilihat dari depan, lensa berada di tengah dua IR.** Papan S3 berdiri di belakang lensa. Mikrofon menghadap depan melalui lubang kecil di bawah IR kiri. Speaker berada di atas atap kamera, dengan kisi menghadap ke arah yang sama dengan lensa. Amplifier dipasang di sebelah kanan papan daya jika dilihat dari depan.
+**Dilihat dari depan, lensa berada di tengah dua IR.** Papan S3 berdiri di belakang lensa. Mikrofon menghadap depan melalui lubang kecil di bawah IR kiri. Speaker berada di dalam bodi, tepat di bawah kisi atap bagian belakang. Amplifier dipasang di sebelah kanan papan daya jika dilihat dari depan.
 
 ![Posisi modul kamera, S3 dan mikrofon](Kamera.png)
 
@@ -13,21 +13,27 @@
 3. Letakkan kepala kamera pada bukaan selebar 14,6 mm. Model memakai sensor contoh 14 × 14 mm dan barrel Ø12,1 mm. Cek pusat sensor, tinggi barrel dan bidang pandang dengan casing terpasang sebelum merekatkan. Jangan tekan kaca atau pita fleksibel.
 4. Pasang PCB pada sisi baki 16 yang menghadap lensa, dengan bantalan isolasi pada dua palang. Gunakan pengikat tipis pada pasangan celah 2,6 × 3,6 mm yang bebas komponen atau pengikat tepi yang cocok dengan modul. Dua posisi slot tersedia pada jarak 15,9 dan 23 mm dari sumbu tengah. Pastikan S3 dan soket tidak tertutup. Contoh memakai PCB **27 × 40 × 1,6 mm** dengan USB di bawah, bukan ukuran papan pengguna yang telah dikonfirmasi.
 5. Pasang pita ke soket sesuai arah kontak dan mekanisme pengunci papan asli. Pita emas di Blender memperlihatkan arah dari bawah sensor menuju soket. Jarak bidang tengah PCB ke dinding depan bagian dalam sekitar 17,3 mm. Periksa panjang pita dan batas tekuk dari produsennya. Jika pendek, posisi soket berbeda atau kamera melekat langsung pada papan, ubah penyangga dahulu. Jangan menarik pita atau mencetak seluruh casing dengan skala berbeda.
-6. Geser baki ke dua rel dari atas. Pastikan kakinya turun sampai dasar alur. Baki tebal 3 mm masuk alur 3,7 mm. Jika perlu, tahan tepi atas baki dengan bantalan lunak di bawah atap. Ruang nominalnya 4 mm. Untuk akses USB atau microSD yang tertutup, angkat baki setelah melepas kabel yang menegangkan pita. Tidak ada lubang USB eksternal.
+6. Geser baki ke dua rel dari atas. Pastikan kakinya turun sampai dasar alur. Baki tebal 3 mm masuk alur 3,7 mm. Jika perlu, tahan tepi atas baki dengan bantalan lunak di bawah atap. Dua penahan di bawah atap menyisakan celah nominal 1 mm ke tepi baki. Untuk akses USB atau microSD yang tertutup, angkat baki setelah melepas kabel yang menegangkan pita. Tidak ada lubang USB eksternal.
 
 ## Mikrofon, penguat dan speaker
 
-![Jalur audio dengan rumah speaker disembunyikan](Audio.png)
+![Jalur audio dengan baki speaker disembunyikan](Audio.png)
 
 | Modul | Lokasi dan cara pasang |
 | --- | --- |
 | INMP441 bulat Ø14 | Pasang [17](STL/17_INMP441.stl) di dalam panel depan di balik port Ø4,3 mm. Ceruk Ø15,2 mm. Sejajarkan **lubang akustik PCB** dengan port menggunakan gasket berlubang, lalu pasang bantalan tepi dan perekat lepas. Celah kabel menghadap pusat bodi. Cocokkan jika port PCB tidak di tengah. |
 | MAX98357A 18 × 19 | Letakkan di sayap kanan [04](STL/04_PowerDeck.stl) menggunakan alas isolasi sekitar 2,2 mm dan pita pengikat lewat kedua slot. Terminal speaker menghadap belakang. Jaga jarak dari sekrup sumbu tilt. |
-| Speaker kotak 70 × 30 × 20 | Masukkan dari bawah [18](STL/18_SpeakerPod.stl) ke rongga 71 × 31 × 22 mm dalam urutan lebar, tinggi, kedalaman. Membran menghadap kisi. Terminal di kanan belakang bawah dalam model. Beri gasket di bingkai dan alas tipis untuk mencegah getar. Jangan menekan membran. Uji lebar dan kedalaman dengan [sampel F](Uji/F_Speaker.stl). |
+| Speaker kotak 70 × 30 × 20 | Letakkan mendatar pada [baki 18](STL/18_SpeakerTray.stl). Rongga nominal 71,2 × 31 mm. Arahkan membran ke atas, terminal ke lubang di kanan depan baki. Uji dengan [sampel F](Uji/F_Speaker.stl). |
 
-Ukurannya mengikuti speaker MrGreat R2 dan Riri, mic bulat yang dikonfirmasi, serta contoh penguat MAX98357 dalam model Riri. Varian speaker bulat Ø50 MrGreat Revisi2027 memerlukan rumah berbeda.
+Ukurannya mengikuti speaker MrGreat R2 dan Riri, mic bulat yang dikonfirmasi, serta contoh penguat MAX98357 dalam model Riri. Varian speaker bulat Ø50 MrGreat Revisi2027 memerlukan baki berbeda.
 
-**Sebelum menutup atap**, arahkan kabel speaker melalui celah 12 × 6 mm pada 02. Pasang rumah speaker ke atap dengan empat sekrup pembentuk ulir plastik Ø3 × 14 dari bawah. Pilih kepala rendah dan periksa kedalaman pilot Ø2,64 mm. Gunakan konektor lepas dua kutub yang muat di jalur atau pasang konektor setelah kabel melewati atap. Sambungkan ke keluaran speaker penguat, sisakan lengkungan servis di sisi kanan, dan jauhkan dari kipas. Saat servis, matikan dan isolasi sumber daya, angkat atap secukupnya lalu lepas konektor sambil menyangga atap.
+### Memasang baki belakang
+
+1. Pasang kipas, kabel PV dan pengikatnya terlebih dahulu. Takikan di belakang baki memberi ruang untuk pengikat atas. Pasang baki sesudah sekrup papan daya dikencangkan.
+2. Dudukkan baki di dua ambalan samping. Gunakan dua sekrup pembentuk ulir plastik Ø2,5 × 10 mm, kepala maksimum Ø5 mm. Lubang bebas Ø3 dan pilot Ø2,12 mm. Cek toleransi cetakan dan jangan kencangkan berlebihan.
+3. Lewatkan kabel speaker melalui bukaan 13 × 8 mm sebelum meletakkan speaker. Arahkan kabel ke konektor lepas di sisi kanan, lalu ke penguat. Periksa agar terminal tidak tertumpu pada cetakan. Sisakan kelonggaran servis dan hindari kipas.
+4. Beri lapisan tipis pada bingkai kaku untuk meredam getaran. Jarak dari alas baki ke bawah atap 21,3 mm, termasuk ruang gerak membran dan toleransi. Cek tinggi aktual speaker termasuk bibirnya. Tekanan atap tidak boleh mengenai membran. Pastikan kisi sejajar sebelum mengencangkan sekrup.
+5. Untuk servis, isolasi seluruh sumber daya. Angkat atap tanpa menarik kabel. Lepaskan konektor speaker sebelum mengangkat speaker dan membuka kedua sekrup baki. Baki menutupi sebagian akses ke kipas dan baut papan daya.
 
 ## Membaca jalur di Blender
 
@@ -35,9 +41,9 @@ Ukurannya mengikuti speaker MrGreat R2 dan Riri, mic bulat yang dikonfirmasi, se
 | --- | --- | ---: |
 | K4 merah muda | INMP441 ke area S3 | 22,5 mm |
 | K5 ungu | Area S3 ke penguat I²S | 67 mm |
-| K6 kuning | Speaker ke konektor, lalu ke amplifier | 71,5 + 26,2 mm |
+| K6 kuning | Speaker ke konektor, lalu ke amplifier | 29,6 + 12,5 mm |
 
-Angka ini tidak termasuk panjang terminasi atau cadangan servis. Tiap kurva mewakili satu bundel. Warna tidak menunjukkan polaritas. Gunakan frame 20 untuk melihat lensa dan pita, 30 untuk audio, 40 untuk melihat penempatan di dalam bodi, dan 110 untuk membongkar. Pada frame 40 kabel speaker ditampilkan terputus pada konektor. Gunakan CCTV-Edit.blend untuk menggeser bagian sendiri.
+Angka ini tidak termasuk panjang terminasi atau cadangan servis. Tiap kurva mewakili satu bundel. Warna tidak menunjukkan polaritas. Gunakan frame 20 untuk melihat lensa dan pita, 30 untuk audio, 40 untuk melihat penempatan di dalam bodi, dan 110 untuk membongkar. Pada frame 40 speaker tetap di bodi dan kabelnya tersambung. Gunakan CCTV-Edit.blend untuk menggeser bagian sendiri.
 
 ## Integrasi dengan firmware
 

@@ -10,8 +10,9 @@
  <g font-weight="700" font-size="24"><text x="46" y="48">Muka kamera</text><text x="635" y="48">Potongan tengah</text></g>
  <g fill="#486278"><text x="46" y="79">Bodi tanpa atap · semua ukuran dalam mm</text><text x="635" y="79">Arah pandang ke kiri · skema pemasangan</text></g>
  <path d="M596 29V504" stroke="#d1dce3"/>
+ <g transform="translate(43.5 54) scale(.85)">
  <!-- 5 px per millimetre, origin of optical centre (290,246) -->
- <path d="M55 146H525V386L465 446H115L55 386Z" fill="#e3ebf0" stroke="#567083" stroke-width="2"/>
+ <path d="M55 58.5H525V386L465 446H115L55 386Z" fill="#e3ebf0" stroke="#567083" stroke-width="2"/>
  <rect x="85" y="176" width="410" height="140" rx="70" fill="#25384c"/>
  <use href="#ir" transform="translate(155 246)"/><use href="#ir" transform="translate(425 246)"/>
  <circle cx="290" cy="246" r="32.5" fill="#48cfe5"/><circle cx="290" cy="246" r="25" fill="#132331"/><circle cx="283" cy="238" r="7" fill="#72a8cc"/>
@@ -25,6 +26,7 @@
  <g text-anchor="middle"><text x="222" y="114">27</text><text x="357" y="114">27</text><text x="290" y="491">94</text><text transform="translate(548 346) rotate(-90)">40</text>
  <text x="155" y="164">IR</text><text x="425" y="164">IR</text><text x="290" y="303" fill="white">Lensa Ø13</text></g>
  <text x="101" y="396" fill="#972955">Mic</text><text x="334" y="423">LED</text>
+ </g>
  <!-- longitudinal schematic -->
  <path d="M735 156V222M735 270V446H1040" stroke="#c0cdda" stroke-width="22" fill="none"/>
  <path d="M696 211V145H888" stroke="#486278" fill="none"/>

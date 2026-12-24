@@ -7,3 +7,8 @@ __pycache__/
 .env
 Thumbs.db
 /routes.json
+*.py
+*.pyc
+/requirements.txt
+/QA.json
+/check.txt

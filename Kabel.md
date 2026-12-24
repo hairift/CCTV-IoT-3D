@@ -36,7 +36,7 @@ Cetak [D_Port](Uji/D_Port.stl) dan komponen 11–14 terlebih dahulu. Coba susun 
 3. Letakkan kabel tilt, lalu geser 13_Tilt.
 4. Letakkan kabel PV, pasang 14_Cap, lalu tutup atap. Atap menahan tumpukan.
 
-Kabel bisa dimasukkan dari atas tanpa memasukkan konektor melalui lubang kecil. Saat servis, isolasi semua sumber daya termasuk baterai dan panel, angkat atap sedikit dan cabut konektor speaker, lepaskan konektor dan pengikat dalam, lalu keluarkan susunan dari atas. Untuk mengambil kabel bawah, angkat kedua kabel di atasnya dahulu. Lepas sambungan ke baki sebelum mengangkatnya. Baterai ada di bawah baki. Blok ini tidak kedap air.
+Kabel bisa dimasukkan dari atas tanpa memasukkan konektor melalui lubang kecil. Saat servis, isolasi semua sumber daya termasuk baterai dan panel, angkat atap, cabut konektor speaker dan lepaskan baki 18. Lepaskan konektor dan pengikat dalam, lalu keluarkan susunan dari atas. Untuk mengambil kabel bawah, angkat kedua kabel di atasnya dahulu. Lepas sambungan ke baki sebelum mengangkatnya. Baterai ada di bawah baki. Blok ini tidak kedap air.
 
 ![Interior](Interior.png)
 
