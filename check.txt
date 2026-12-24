@@ -1,0 +1,11 @@
+01_Housing [ 94. 160.  60.] True 1 147.09
+02_Visor [100. 177.   6.] True 1 101.49
+03_Fascia [82. 28.  2.] True 1 2.63
+04_PowerDeck [65. 79.  3.] True 1 14.98
+05_Yoke [138.    65.    81.56] True 1 64.62
+06_Tilt [80. 65. 20.] True 1 32.37
+07_Bushing [14.  14.   4.6] True 1 0.63
+08_WallArm [ 82.  86. 182.] True 1 147.76
+09_SolarArm [ 72.  68. 127.] True 1 74.63
+10_SolarTray [106. 166.  32.] True 1 53.02
+Motion sampling finished

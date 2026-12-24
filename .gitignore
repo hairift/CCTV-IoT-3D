@@ -1,0 +1,8 @@
+/Asli/
+/_work/
+/scene.json
+*.blend[0-9]*
+__pycache__/
+.venv/
+.env
+Thumbs.db

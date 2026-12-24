@@ -1,0 +1,200 @@
+from manifold3d import Manifold as M, CrossSection as CS
+import numpy as np,trimesh as tm,json, itertools, math
+from pathlib import Path
+root=Path(__file__).resolve().parent
+out=root/'STL';out.mkdir(exist_ok=True)
+data=[];parts={}; comp={}
+def B(x,y,z,w,d,h):return M.cube((w,d,h),True).translate((x,y,z))
+def C(x,y,z,r,h,a='z',n=64):return M.cylinder(h,r,quality=n,center=True).rotate(dict(x=(0,90,0),y=(90,0,0),z=(0,0,0))[a]).translate((x,y,z))
+def poly(points,length,y=0):return CS(points and [points]).extrude(length).rotate((90,0,0)).translate((0,y+length/2,0))
+def hull(*p):return M.batch_hull(p)
+def U(*p):return M.batch_boolean(p,__import__('manifold3d').OpType.Add)
+def R(x,y,z,w,d,h,r):
+ return hull(*[C(x+i*(w/2-r),y+j*(d/2-r),z,r,h,n=32) for i,j in signs])
+signs=list(itertools.product([-1,1],repeat=2))
+def put(name,m,col='snow',group='Head',rot=(0,0,0),ref=False):
+ m=m.simplify(0.0001)
+ a=m.to_mesh(); t=tm.Trimesh(a.vert_properties[:,:3],a.tri_verts,process=False)
+ data.append([name,col,group,ref,t.vertices.tolist(),t.faces.tolist()])
+ if ref:comp[name]=m;return
+ parts[name]=m
+ t.apply_transform(tm.transformations.euler_matrix(*np.radians(rot)))
+ t.apply_translation(-t.bounds[0]);f=out/(name+'.stl');t.export(f)
+ q=tm.load_mesh(f)
+ print(name,q.extents.round(2),q.is_volume,q.body_count,round(q.volume/1000,2),flush=True)
+ assert q.is_volume and q.body_count==1 and q.area_faces.min()>0 and np.allclose(q.extents,t.extents,atol=.001)
+def viz(n,m,c='ink',g='Head'):put(n,m,c,g,ref=True)
+IR=20.8; LENS=13; PIR=13; SWITCH=12.5
+def profile(x,b,t,k):return [(-x+k,b),(x-k,b),(x,b+k),(x,t),(-x,t),(-x,b+k)]
+case=poly(profile(47,-32,28,12),160)-poly(profile(44,-29,31,10),154)
+roof=poly([(-50,28),(50,28),(50,30),(44,34),(-44,34),(-50,30)],177,-6.5)
+for i,j in signs:
+ x,y=i*40.5,j*67
+ case+=B(i*41,y,2,7,9,52)+C(x,y,2,4.5,52)
+ case-=C(x,y,21,1.32,18)
+ roof-=C(x,y,32,1.8,12)+C(x,y,34,3.2,5)
+ viz('Roof bolt '+str((i,j)),C(x,y,32.5,2.85,2)-C(x,y,33.7,1.32,2,n=6),'metal')
+# optics
+mask=hull(C(-27,-81,8,14,2,'y'),C(27,-81,8,14,2,'y'))
+for x in [-27,0,27]:
+ r=(IR if x else LENS)/2
+ hole=C(x,-80,8,r,14,'y')
+ case-=hole;mask-=hole
+ viz('Barrel '+str(x),C(x,-80,8,r-.45,7,'y'))
+ viz('Trim '+str(x),C(x,-83.6,8,r-1,1,'y'),'nickel')
+ viz('Glass '+str(x),C(x,-84,8,r-2,1,'y')+M.sphere(r-2,48).scale((1,.29,1)).translate((x,-84,8)),'ir' if x else 'glass')
+ viz('Pupil '+str(x),C(x,-84.6,8,r*.58,1.2,'y')+M.sphere(r*.58,48).scale((1,.31,1)).translate((x,-85.1,8)),'glass' if x else 'ink')
+ if x:viz('IR PCB '+str(x),B(x,-74,8,21,2,24),'pcb')
+# integral board guides, narrow edge lips
+for i in [-1,1]:
+ case+=B(i*15,-72,1,2.2,10.4,46)
+ for yy in [-73.7,-68.3]:
+  case+=B(i*13.9,yy,1,3.6,2.4,46)
+ case+=B(i*13.5,-71.5,-21,5,9,2.4)
+ case+=B(i*41.2,-49,-9,6,19,16)-C(i*41,-49,-9,7,10,'x')
+viz('AI Thinker',B(0,-71,1,27,2,41),'pcb')
+for i in (-1,1):
+ case-=C(46*i,-49,-9,PIR/2,10,'x')
+ viz('PIR dome '+str(i),M.sphere(6,48).translate((46*i,-49,-9)),'milk')
+ viz('PIR board '+str(i),B(i*37,-49,-9,2,23,18),'pcb')
+ for k in range(4):
+  x=i*(12+k*5)
+  case-=hull(C(x,-79,-22,1.25,10,'y'),C(x+4*i,-79,-15,1.25,10,'y'))
+case-=C(0,-79,-18,2.65,12,'y')
+viz('Status',M.sphere(2.5,32).translate((0,-80,-18)),'red')
+# rear
+for i,j in signs:case-=C(i*12,79,j*12,1.7,10,'y')
+for z in range(-10,11,5):
+ dx=math.sqrt(144-z*z)
+ case-=hull(C(-dx,79,z,1.6,10,'y'),C(dx,79,z,1.6,10,'y'))
+case-=C(27,79,1,SWITCH/2,12,'y')+C(-27,79,1,5,12,'y')
+viz('Fan 3010',B(0,72,0,30,10,30),'ink')
+viz('Switch',C(27,79,1,6,10,'y'),'metal')
+# pivot
+def horn(a,p):
+ return U(C(*p,4.6,22,a),*[C(*np.add(p,(i*10,j*10,0) if a=='z' else (0,i*10,j*10)),1.7,22,a) for i,j in [(0,1),(0,-1),(1,0),(-1,0)]])
+case-=horn('x',(-47,0,0))
+case-=C(47,0,0,2.2,12,'x')
+# service vents
+for i in range(5):
+ y=34+5*i
+ case-=hull(C(0,y,-10,1.25,108,'x'),C(0,y+6,9,1.25,108,'x'))
+# battery tie bridge channels raised above solid floor, platform for power
+for y in [-17,28]:
+ case+=B(0,y,-26,50,13,7)-B(0,y,-26,54,5,2.6)
+for i,j in signs:
+ x,y=i*28,j*30+5
+ case+=C(x,y,-13,4.5,32)
+ case-=C(x,y,0,1.32,19)
+deck=R(0,5,4.5,65,79,3,6)
+for i,j in signs:
+ deck-=C(i*28,j*30+5,5,1.75,10)
+ deck-=B(i*19,j*18+5,5,3,6,8)
+for i in (-1,1):
+ viz('Cell '+str(i),C(i*10,5,-12.5,9.3,66,'y'),'cell')
+viz('DFR0559',B(0,5,8,33,63,2),'pcb')
+viz('USB',B(0,29,15,14,16,12),'metal')
+viz('Latch',B(0,-50,-26,38,16,2),'pcb')
+put('01_Housing',case)
+put('02_Visor',roof)
+put('03_Fascia',mask,'ink',rot=(90,0,0))
+put('04_PowerDeck',deck)
+
+# servo plate, local flange plane z=0, shaft projects +Z
+def servo_cut():
+ return U(B(0,10,0,21.6,42,22),*[C(i*5,10+j*24.75,2,2,22) for i,j in signs])
+def servo():
+ return U(B(0,10,-13,20.3,40.7,34),B(0,10,1.2,20.3,55,2.4),C(0,0,5,6,5),C(0,0,9.5,3,5))
+def disc():return C(0,0,10.5,12.5,3)-horn('z',(0,0,11))
+def tilt(m):return m.rotate((0,90,0)).translate((-59,0,0))
+def pan(m):return m.translate((0,0,-79))
+viz('Tilt servo',tilt(servo()),'ink','Fork')
+viz('Tilt horn',tilt(disc()),'nickel')
+viz('Pan servo',pan(servo()),'ink','Wall')
+viz('Pan horn',pan(disc()),'nickel','Fork')
+# detachable left post seats on foot
+post=B(-62,10,-21,6,65,80)+B(-69,10,-57,20,65,8)
+post-=tilt(servo_cut())
+fork=R(-10,10,-64,138,65,6,6)-horn('z',(0,0,-64))
+for y in [-13,10,33]:
+ h=C(-72,y,-60,2.2,24)
+ post-=h;fork-=h
+# right upright with sloped silhouette
+def side(points,x,w):return poly(points,w).rotate((0,0,90)).translate((x,0,0))
+fork+=side([(-22,-63),(41,-63),(14,4),(-14,4)],55,6)+C(55,0,0,14.56,6,'x')
+fork-=C(55,0,0,2.25,14,'x')
+fork-=side([(-14,-54),(28,-54),(9,-17),(-11,-17)],55,12)
+put('05_Yoke',fork,'slate','Fork')
+put('06_Tilt',post,'slate','Fork',(0,90,0))
+put('07_Bushing',C(49.5,0,0,7,4.6,'x')-C(49.5,0,0,2.35,8,'x'),'gold','Fork',(0,90,0))
+viz('Pivot',C(59.7,0,0,4,3.4,'x')-C(61,0,0,1.8,2,'x',6),'metal','Fork')
+# wall arm
+arm=R(0,10,-83,44,66,8,6)-pan(servo_cut())
+arm+=B(0,96,-83,38,112,8)+B(0,96,-112,38,112,6)
+for i in (-1,1):
+ web=B(i*16,96,-97,6,112,32)
+ for j in range(4):
+  u=45+26*j
+  web-=side([(u,-109),(u+20,-109),(u+10,-88)] if j%2==0 else [(u+10,-109),(u+20,-88),(u,-88)],16*i,10)
+ arm+=web
+wall=R(0,-98,0,82,86,8,9).rotate((90,0,0)).translate((0,155,0))
+for i,j in signs:wall-=C(i*31,155,-98+j*32,2.8,14,'y')
+put('08_WallArm',arm+wall,'slate','Wall',(-90,0,0))
+# independent solar bracket. hinge along X
+br=R(0,95,0,72,68,7,8).rotate((90,0,0)).translate((0,155.5,0))
+for i,j in signs:br-=C(i*26,155,95+j*24,2.8,14,'y')
+br+=B(0,105,96,26,96,12)+side([(60,93),(153,65),(153,94)],0,8)
+for i in [-1,1]:
+ br+=B(i*10,52,96,6,20,12)+C(i*10,42,96,10,6,'x')
+br-=B(0,45,96,14,31,26)+C(0,42,96,2.8,40,'x')
+put('09_SolarArm',br,'slate','Solar',(-90,0,0))
+def hinge(m):return m.rotate((12,0,0)).translate((0,42,96))
+plate=R(0,0,20,106,166,4,6)+B(0,0,10,13,16,20)+C(0,0,0,10,13,'x')
+plate-=C(0,0,0,2.8,20,'x')
+for i,j in signs:
+ plate-=hull(C(i*42,j*70,20,2,12),C(i*46,j*74,20,2,12))
+ plate-=R(i*29,j*39,20,30,48,10,7)
+put('10_SolarTray',hinge(plate),'slate','Solar',(168,0,0))
+viz('Panel',hinge(R(0,0,23.5,100,160,3,4)),'ink','Solar')
+for i in range(5):
+ for j in range(8):
+  viz('PV %d.%d'%(i,j),hinge(R((i-2)*18.7,(j-3.5)*19,25.15,18,18.3,.3,1.2)),'pv','Solar')
+for i in range(-2,3):
+ viz('Bus '+str(i),hinge(B(i*18.7,0,25.34,.38,151,.08)),'nickel','Solar')
+for i,j in signs:viz('Panel screw '+str((i,j)),hinge(C(i*44,j*72,26,3,2)),'metal','Solar')
+(root/'scene.json').write_text(json.dumps(data))
+def overlap(a,b):
+ v=(a^b).volume()
+ return v>.001
+for (n,m),(k,p) in itertools.combinations({**parts,**comp}.items(),2):
+ if (n in parts or k in parts) and overlap(m,p):print('CHECK',n,k,(m^p).volume())
+
+test=root/'Uji';test.mkdir(exist_ok=True)
+def coupon(n,m):
+ a=m.to_mesh();t=tm.Trimesh(a.vert_properties[:,:3],a.tri_verts);t.apply_translation(-t.bounds[0]);f=test/(n+'.stl');t.export(f)
+ q=tm.load_mesh(f);assert q.is_volume and q.body_count==1
+coupon('A_Front',(case^B(0,-73,1,88,14,49)).rotate((-90,0,0)))
+coupon('B_Servo',B(0,10,0,32,62,3)-servo_cut())
+coupon('C_Side',B(0,0,0,55,24,3)-C(-16,0,0,PIR/2,6)-C(0,0,0,SWITCH/2,6)-C(16,0,0,5,6))
+# motion sampling in assembly frame
+groups={n:g for n,c,g,*_ in data}
+allm={**parts,**comp}
+def group(g):return M.compose([m for n,m in allm.items() if groups[n]==g])
+# use pairwise bounding boxes before mesh intersection
+def collide(a,b):
+ A=a.bounding_box();B=b.bounding_box()
+ return all(A[i]<B[i+3]-.0001 and B[i]<A[i+3]-.0001 for i in range(3)) and overlap(a,b)
+head={n:m for n,m in allm.items() if groups[n]=='Head'}
+base={n:m for n,m in allm.items() if groups[n]=='Fork'}
+fixed={n:m for n,m in allm.items() if groups[n] in ['Wall','Solar']}
+for angle in [-15,0,8,15,20]:
+ moving={n:m.rotate((angle,0,0)) for n,m in head.items()}
+ for n,m in moving.items():
+  for k,d in base.items():
+   if collide(m,d):print('TILT',angle,n,k)
+ for az in [-60,-30,0,10,30,60]:
+  for n,m in {**moving,**base}.items():
+   r=m.rotate((0,0,az))
+   for k,d in fixed.items():
+    if collide(r,d):print('MOTION',angle,az,n,k)
+print('Motion sampling finished')
